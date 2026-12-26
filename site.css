@@ -1,0 +1,115 @@
+@font-face{font-family:"Shrikhand";src:url(fonts/shrikhand-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bungee";src:url(fonts/bungee-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(fonts/courier-prime-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Courier Prime";font-weight:700;src:url(fonts/courier-prime-latin-700-normal.woff2) format("woff2");font-display:swap}
+/* Petty Spiteful: maximalist psychedelic lowbrow. Boiling ink lines (SVG filter #boil), acid colours, goo drips, eyeballs. */
+:root{--ink:#140a1f;--acid:#b6ff3b;--purple:#7b2cff;--pink:#ff3fa4;--yellow:#ffe14d;--cyan:#3fe0ff;--red:#ff3b30;--cream:#fff4dc;--paper:url(img/paper.jpg)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.5 "Courier Prime",ui-monospace,monospace;background:var(--purple);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-50%;z-index:-1;background:repeating-conic-gradient(from 0deg,var(--purple) 0 9deg,#6420d6 9deg 18deg);animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+.boil{filter:url(#boil)}
+
+/* marquee */
+.marq{background:var(--acid);border-bottom:4px solid var(--ink);overflow:hidden;white-space:nowrap;font:15px "Bungee",sans-serif;padding:6px 0}
+.marq span{display:inline-block;animation:marq 26s linear infinite;padding-left:100%}
+@keyframes marq{to{transform:translateX(-100%)}}
+
+nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:14px 0 0;font:14px "Bungee",sans-serif;position:relative;z-index:3}
+nav a{text-decoration:none;padding:7px 14px;border:3px solid var(--ink);background:var(--yellow);box-shadow:4px 4px 0 var(--ink);border-radius:40% 60% 55% 45%/60% 40% 60% 40%}
+nav a:nth-child(2){background:var(--cyan)}nav a:nth-child(3){background:var(--pink)}nav a:nth-child(4){background:var(--acid)}
+nav a:hover{animation:jiggle .3s infinite}
+@keyframes jiggle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) scale(1.08)}}
+
+/* hero */
+.hero{position:relative;text-align:center;padding:40px 12px 170px;overflow:hidden}
+.blob{position:absolute;left:50%;top:50%;width:min(980px,120vw);transform:translate(-50%,-56%)}
+.logo{position:relative;margin:0;font:clamp(56px,12.5vw,158px)/.86 "Shrikhand",cursive;color:var(--acid);-webkit-text-stroke:4px var(--ink);text-shadow:5px 5px 0 var(--ink),10px 10px 0 var(--pink),15px 15px 0 var(--ink);transform:rotate(-5deg);animation:wob 3s ease-in-out infinite}
+.logo span{display:block;color:var(--yellow);transform:translateX(6%) rotate(3deg)}
+@keyframes wob{0%,100%{transform:rotate(-5deg) skewX(0)}50%{transform:rotate(-3deg) skewX(-4deg)}}
+.tag{position:relative;display:inline-block;margin:34px auto 0;font:clamp(15px,2.6vw,22px) "Bungee",sans-serif;background:var(--ink);color:var(--cream);padding:9px 20px;transform:rotate(2deg);border-radius:8px}
+.tag b{color:var(--acid);font-weight:400}
+.eyes{position:absolute;display:flex;gap:4px;z-index:2}
+.eyes.a{left:4%;top:40px;transform:rotate(-14deg)}
+.eyes.b{right:17%;top:70px;transform:rotate(10deg)}
+.eyes.c{left:28%;bottom:120px;transform:rotate(6deg)}
+.eye{width:64px;height:64px;border-radius:50%;background:#fff;border:4px solid var(--ink);position:relative;box-shadow:inset -6px -6px 0 rgba(0,0,0,.12)}
+.eye i{position:absolute;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 3px,var(--ink) 4px);left:15px;top:15px;border:5px solid var(--red)}
+.eyes.c .eye{width:44px;height:44px}.eyes.c .eye i{width:18px;height:18px;left:9px;top:9px;border-width:3px}
+.sticker{position:absolute;z-index:2;font:14px/1.1 "Bungee",sans-serif;padding:16px 14px;background:var(--yellow);border:4px solid var(--ink);border-radius:50%;width:120px;height:120px;display:flex;align-items:center;justify-content:center;text-align:center;right:3%;top:40px;transform:rotate(16deg);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:rotate(10deg) scale(1.1)}}
+.goo{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:150px}
+@media(max-width:760px){.eyes.b,.eyes.c{display:none}.eye{width:44px;height:44px}.eye i{width:18px;height:18px;left:9px;top:9px;border-width:3px}.sticker{width:86px;height:86px;font-size:11px;right:2%;top:6px}}
+
+/* body panel */
+main{background:var(--cream) var(--paper);background-size:900px;padding:10px 0 40px;position:relative}
+h2{font:clamp(34px,5.6vw,60px)/1 "Shrikhand",cursive;text-align:center;margin:46px 0 6px;color:var(--pink);-webkit-text-stroke:2.5px var(--ink);text-shadow:4px 4px 0 var(--ink),8px 8px 0 var(--acid)}
+h2:nth-of-type(2){color:var(--cyan)}
+.sub{text-align:center;margin:8px auto 30px;max-width:640px;font-size:17px}
+
+/* shirts */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:34px;padding:10px 0 20px}
+.card{background:#fff;border:5px solid var(--ink);border-radius:26px 8px 30px 10px;box-shadow:10px 10px 0 var(--purple),10px 10px 0 4px var(--ink);position:relative;transition:transform .15s}
+.card:nth-child(3n+1){transform:rotate(-2deg)}
+.card:nth-child(3n+2){transform:rotate(1.5deg)}
+.card:nth-child(3n){transform:rotate(-.7deg)}
+.card:hover{transform:rotate(0) scale(1.03);z-index:3}
+.pic{position:relative;aspect-ratio:4/5;border-bottom:5px solid var(--ink);border-radius:22px 4px 0 0;overflow:hidden;background:#fff}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.pic .shirt{opacity:0}
+.card:hover .pic .shirt{opacity:1}
+.style{position:absolute;top:-16px;right:-12px;z-index:2;font:14px "Bungee",sans-serif;background:var(--acid);border:4px solid var(--ink);padding:5px 14px;transform:rotate(8deg);border-radius:30px}
+.card h3{font:21px/1.15 "Bungee",sans-serif;margin:16px 18px 14px}
+.buy{display:flex;gap:10px;margin:0 18px 20px;flex-wrap:wrap}
+.btn{flex:1;text-align:center;text-decoration:none;font:15px "Bungee",sans-serif;padding:10px;border:4px solid var(--ink);border-radius:40% 60% 50% 50%/60% 50% 50% 40%;box-shadow:4px 4px 0 var(--ink);background:var(--yellow)}
+.btn.uk{background:var(--cyan)}
+.btn:hover{transform:translate(2px,2px) rotate(-2deg);box-shadow:2px 2px 0 var(--ink);background:var(--pink)}
+.hint{text-align:center;font-size:14px}
+
+/* gang */
+.gang{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px;margin:10px 0 30px}
+.mem{border:5px solid var(--ink);padding:30px 20px 24px;text-align:center;box-shadow:7px 7px 0 var(--ink);border-radius:60% 40% 50% 50%/30% 30% 22% 22%}
+.mem:nth-child(1){background:var(--pink)}.mem:nth-child(2){background:var(--acid)}.mem:nth-child(3){background:var(--red);color:#fff}.mem:nth-child(4){background:var(--cyan)}
+.mem:nth-child(odd){transform:rotate(-2deg)}.mem:nth-child(even){transform:rotate(2deg)}
+.mem h3{font:38px "Shrikhand",cursive;margin:0 0 6px;-webkit-text-stroke:2px var(--ink);color:var(--yellow);text-shadow:3px 3px 0 var(--ink)}
+.mem p{margin:0 0 12px}
+.mem small{font:12px "Bungee",sans-serif;background:var(--ink);color:var(--cream);padding:4px 12px;border-radius:20px}
+
+/* footer */
+footer{position:relative;background:var(--ink);color:var(--cream);text-align:center;padding:30px 18px 44px}
+footer .drip{position:absolute;left:0;right:0;top:-1px;width:100%;height:60px}
+footer .social{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:40px 0 18px}
+footer .social a{font:16px "Bungee",sans-serif;text-decoration:none;color:var(--ink);background:var(--acid);padding:9px 18px;border-radius:40% 60% 50% 50%/60% 50% 50% 40%;border:3px solid var(--cream)}
+footer .social a:nth-child(2){background:var(--pink)}
+footer p{font-size:13px;opacity:.85;margin:6px 0}
+@media (prefers-reduced-motion:reduce){*,*:before{animation:none!important}}
+
+/* floating characters */
+.float{position:absolute;z-index:1;width:clamp(120px,17vw,230px);filter:drop-shadow(6px 6px 0 rgba(20,10,31,.85));animation:bob 3.4s ease-in-out infinite}
+.float.l{left:3%;bottom:120px;transform:rotate(-10deg)}
+.float.r{right:1%;bottom:40px;width:clamp(110px,14vw,190px);animation-delay:-1.7s}
+@keyframes bob{0%,100%{translate:0 0;rotate:-6deg}50%{translate:0 -18px;rotate:4deg}}
+@media(max-width:760px){.float{width:84px!important}.float.l{bottom:20px;left:4px}.float.r{bottom:20px;right:4px}}
+.mem img{width:150px;height:170px;object-fit:contain;margin:-60px auto 6px;filter:drop-shadow(4px 4px 0 var(--ink))}
+.mem img.poster{object-fit:cover;border:4px solid var(--ink);border-radius:6px;width:130px;height:160px;transform:rotate(-5deg)}
+.gang{margin-top:70px;row-gap:80px}
+/* sneak peek */
+.peek{display:flex;justify-content:center;gap:clamp(10px,3vw,40px);flex-wrap:wrap;margin:20px 0 10px}
+.peek figure{margin:0;width:clamp(150px,24vw,250px);background:#fff;border:4px solid var(--ink);padding:12px 12px 8px;box-shadow:6px 6px 0 var(--ink)}
+.peek figure:nth-child(1){transform:rotate(-5deg)}.peek figure:nth-child(2){transform:rotate(3deg) translateY(16px)}.peek figure:nth-child(3){transform:rotate(-2deg)}
+.peek figure:hover{animation:jiggle .3s infinite}
+.peek img{width:100%;aspect-ratio:5/6;object-fit:contain;background:repeating-linear-gradient(45deg,#fff 0 14px,#fff6d0 14px 28px)}
+.peek figcaption{font:13px "Bungee",sans-serif;text-align:center;margin-top:8px}
+
+/* drawn art for Mean and Ew cards */
+.bigeye{width:120px;height:120px;margin:-70px auto 14px;border-radius:50%;background:#fff;border:5px solid var(--ink);position:relative;overflow:hidden;box-shadow:4px 4px 0 var(--ink)}
+.bigeye:before{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:var(--purple);border-bottom:5px solid var(--ink)}
+.bigeye i{position:absolute;width:46px;height:46px;border-radius:50%;left:32px;top:46px;background:radial-gradient(circle at 35% 35%,#fff 0 4px,var(--ink) 5px);border:7px solid var(--red)}
+.bigeye b{position:absolute;inset:0;background:repeating-linear-gradient(80deg,transparent 0 18px,rgba(255,59,48,.5) 18px 20px);pointer-events:none}
+.sign{margin:-70px auto 14px;width:130px;transform:rotate(-7deg)}
+.sign div{background:#fff;border:5px solid var(--ink);font:44px/1 "Shrikhand",cursive;padding:10px 0 14px;box-shadow:4px 4px 0 var(--ink);color:var(--pink);-webkit-text-stroke:1.5px var(--ink)}
+.sign span{display:block;width:10px;height:40px;margin:0 auto;background:#c98b4a;border:4px solid var(--ink);border-top:0}
