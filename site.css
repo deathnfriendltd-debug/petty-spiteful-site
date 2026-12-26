@@ -35,7 +35,7 @@ nav a:hover{animation:jiggle .3s infinite}
 .tag b{color:var(--acid);font-weight:400}
 .eyes{position:absolute;display:flex;gap:4px;z-index:2}
 .eyes.a{left:4%;top:40px;transform:rotate(-14deg)}
-.eyes.b{right:17%;top:70px;transform:rotate(10deg)}
+.eyes.b{right:4%;top:175px;transform:rotate(10deg)}
 .eyes.c{left:28%;bottom:120px;transform:rotate(6deg)}
 .eye{width:64px;height:64px;border-radius:50%;background:#fff;border:4px solid var(--ink);position:relative;box-shadow:inset -6px -6px 0 rgba(0,0,0,.12)}
 .eye i{position:absolute;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 3px,var(--ink) 4px);left:15px;top:15px;border:5px solid var(--red)}
