@@ -13,7 +13,7 @@ cards = []
 for d in D:
     a = d["us"]
     shutil.copy(RG + f"ps-social/{a}.jpg", R + f"img/{a}-paper.jpg")
-    shutil.copy(RG + d["i"], R + f"img/{a}-shirt.jpg")
+    shutil.copy(RG + f"ps-mock/{a}.jpg", R + f"img/{a}-shirt.jpg")
     t = html.escape(d["t"])
     uk = f'<a class="btn uk" href="https://www.amazon.co.uk/dp/{d["uk"]}" rel="nofollow" target="_blank">Amazon UK</a>' if d.get("uk") else ""
     cards.append(f'''<article class="card boil-hover">
